@@ -4,7 +4,7 @@ Les versions publiées se téléchargent sur la page
 [Releases](https://github.com/kylianprebost075-maker/lanceur-308/releases). Une mise à jour s'installe par-dessus
 l'ancienne version et garde les réglages. Le détail technique de chaque version est dans le [README](README.md).
 
-## 0.50 — 24 novembre 2026 (pas encore essayée sur l'autoradio)
+## 0.50 — 24 novembre 2026, publiée le 29 novembre (attente turbo réparée pas encore essayée sur l'autoradio)
 - **Attente turbo au démarrage réparée.** Du 19 au 24/11, elle ne s'est affichée que 2 fois sur 17 démarrages : les
   deux fois où le démarreur venait 45 s après le contact. L'autoradio s'endort quelques secondes après la coupure du
   contact, avant que le Lanceur ait confirmé l'arrêt du moteur (20 s) ; au réveil, il le croyait encore tournant. Un

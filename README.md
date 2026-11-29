@@ -38,7 +38,7 @@ Si le projet t'est utile, une ⭐ aide d'autres conducteurs à le trouver.
 
 > **À lire en entier avant de toucher à quoi que ce soit.**
 > Ce dossier permet à une IA (ou à un développeur) de reprendre le projet. Dernière version du code : **0.50 du
-> 24 novembre 2026** (dernière publiée : 0.40). Ce qui reste à vérifier et à faire : [PISTES.md](PISTES.md). Ordre de lecture : « En bref » juste dessous, puis les notes « Nouveau en v0.x » sous la galerie (de la plus
+> 24 novembre 2026** (dernière publiée : 0.50). Ce qui reste à vérifier et à faire : [PISTES.md](PISTES.md). Ordre de lecture : « En bref » juste dessous, puis les notes « Nouveau en v0.x » sous la galerie (de la plus
 > récente à la plus ancienne), puis les sections techniques 0 à 8 (base du 11/11/2026, version 0.31 ; ce qui a changé
 > depuis est dans les notes 0.32 à 0.38).
 > L'ancien README (version 0.4) est conservé dans `diagnostic/README_ancien_v0.4.md` pour l'historique.
@@ -625,7 +625,7 @@ sur le bouton CarPlay pour montrer le panneau. Le bandeau rouge est une alerte d
 | | |
 |---|---|
 | **Quoi** | Appli Android « Lanceur 308 » (`fr.p308.lanceur`) : tableau de bord façon Tesla pour autoradio chinois FYT, avec la 308 en 3D, les ouvrants, les phares, l'OBD, le GPS, l'entretien, le son. |
-| **Où en est-on** | Version **0.50** (`versionCode = 56`) prête, sur la clé USB, pas encore essayée (0.44 essayée le 18/11) ; 0.40 publiée sur GitHub (Releases, `Lanceur308.apk`). |
+| **Où en est-on** | Version **0.50** (`versionCode = 56`) publiée le 29/11, sur la clé USB ; 0.50 publiée sur GitHub (Releases, `Lanceur308.apk`). |
 | **Ce qui marche dans la voiture** | 3D (plaque tapée, cadrage 1280 × 720), ouvrants et marche arrière par le CAN FYT, température extérieure FYT, phares par l'heure du coucher du soleil, OBD avec le vLinker MC+ (régime, eau, turbo, tension, codes défaut, kilométrage du calculateur), basses automatiques, égaliseur 15 bandes réglé au micro du PC, ADB par le Wi-Fi. |
 | **Vérifié le 11/11 au soir (0.31 sur l'autoradio)** | Page Mon autoradio (boîtier, 17 °C, 12,9 V, volume 18, OBD, égaliseur) ; tension moteur coupé 12,8-12,9 V (codage confirmé) ; flèches ← ↓ de la balance justes ; ceintures **non transmises**. Reste à essayer : un appui sur Seul / Passagers depuis le Lanceur. |
 | **Comment on travaille** | Une séance dans la voiture doit être courte (batterie) : tout se prépare sur le PC, puis un seul script par ADB Wi-Fi (`outils/adb/`). |
