@@ -80,7 +80,18 @@ connexion. À lire à la prochaine clé : lignes `[FAP-CMM]`.
 
 ## 2. À vérifier dans la voiture
 
-Les versions 0.39 à 0.42 n'ont jamais tourné sur l'autoradio. À la prochaine clé USB, regarder dans `journal/` :
+**Essai de la 0.50 (publiée le 29/11)** — à faire, puis regarder `journal/` à la clé suivante :
+
+1. **Attente turbo, démarrage juste après le contact** (le cas qui ratait) : compte à rebours sur l'écran et ligne
+   `[TURBO] démarrage : attente de 30 s` ; le laisser finir à l'arrêt → `attente … terminée`.
+2. **Redémarrage moins de 5 min après** (ex. après un arrêt court) : pas de compte à rebours.
+3. **Bouton de l'ordinateur de bord** (bout du commodo d'essuie-glace) : un appui à l'arrêt → ligne `[COMMODO]` avec
+   une valeur qui change.
+4. **Banc de puissance** (facultatif, route plate et dégagée, sans danger) : une accélération pied au plancher en 3e
+   ou 4e depuis 1 500 tr/min → ligne `[PUISSANCE] banc`, comparer à la valeur retenue du 24/11 (119 ch, 278 Nm).
+5. **Plein** (au prochain passage à la pompe) : `[PLEIN]` avec les litres ajoutés, aucun faux plein à l'arrêt.
+
+Anciens points (0.39 à 0.42), vérifiés depuis sauf mention :
 
 1. `[PUISSANCE] charge au ralenti apprise : NN %` : doit sortir après 20 à 30 s de ralenti à l'arrêt, moteur chaud,
    avec une valeur proche de 35 %. Ensuite, puissance et couple doivent tomber à 0 au ralenti.
