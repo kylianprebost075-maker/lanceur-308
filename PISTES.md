@@ -80,6 +80,14 @@ connexion. À lire à la prochaine clé : lignes `[FAP-CMM]`.
 
 ## 2. À vérifier dans la voiture
 
+**Séance unique (23/12)** : `outils/seance_voiture.ps1` enchaîne tous les essais en attente, au rythme de l'utilisateur :
+attente turbo, capteurs de l'autoradio, **angle du volant**, voiture 3D et plaque, Seul / Passagers, bouton de
+l'ordinateur de bord, pause conseillée, micro, logo, copie des journaux, redémarrages. Répété à blanc seulement.
+
+**Angle du volant** (`outils/obd/ecoute_volant.py`, pour une future détection de la somnolence) : jamais lu sur cette
+voiture. Pour : les broches 6 et 14 portent le réseau moteur / ABS / direction, qui ont répondu tous les trois le 09/11,
+et PSA-RE y décrit la trame 305 (angle signé en 0,1°, toutes les 10 ms, émise par l'ABS ou la direction). L'écoute
+n'envoie aucune question à la voiture. Si l'angle est trouvé, reste à voir si le boîtier suit en plus du moteur.
 **Essai de la 0.50 (publiée le 29/11)** — à faire, puis regarder `journal/` à la clé suivante :
 
 1. **Attente turbo, démarrage juste après le contact** (le cas qui ratait) : compte à rebours sur l'écran et ligne
