@@ -4,6 +4,15 @@ Les versions publiées se téléchargent sur la page
 [Releases](https://github.com/kylianprebost075-maker/lanceur-308/releases). Une mise à jour s'installe par-dessus
 l'ancienne version et garde les réglages. Le détail technique de chaque version est dans le [README](README.md).
 
+## 0.51 — 23 décembre 2026 (pas encore essayée sur l'autoradio)
+- **Pause conseillée (fatigue)** (Réglages, activée par défaut) : après 2 h de conduite (1 h ou 1 h 30 au choix), un
+  bandeau et une voix conseillent 15 min de pause ; l'alerte vient plus tôt la nuit et de 13 h à 16 h, puis se répète.
+  Un arrêt de 15 min remet le compteur à zéro. **Ce n'est pas une détection de la somnolence** : l'appli ne voit ni le
+  conducteur ni le volant. Aux premiers signes de fatigue, arrête-toi sans attendre l'alerte.
+- La fiche technique écrite sur la clé liste maintenant les capteurs et les caméras de l'autoradio.
+- Outils : `outils/seance_voiture.ps1` (tous les essais voiture en un script), `outils/obd/ecoute_volant.py` (cherche
+  l'angle du volant sur la prise OBD, écoute seule), `outils/compiler.ps1` (tests et compilation).
+
 ## 0.50 — 24 novembre 2026, publiée le 29 novembre (attente turbo réparée pas encore essayée sur l'autoradio)
 - **Attente turbo au démarrage réparée.** Du 19 au 24/11, elle ne s'est affichée que 2 fois sur 17 démarrages : les
   deux fois où le démarreur venait 45 s après le contact. L'autoradio s'endort quelques secondes après la coupure du

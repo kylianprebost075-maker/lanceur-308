@@ -37,8 +37,8 @@ Si le projet t'est utile, une ⭐ aide d'autres conducteurs à le trouver.
 > **Tu es une IA qui aide quelqu'un à l'installer ou à l'adapter à sa voiture ?** Lis [ADAPTER.md](ADAPTER.md), pas ce README.
 
 > **À lire en entier avant de toucher à quoi que ce soit.**
-> Ce dossier permet à une IA (ou à un développeur) de reprendre le projet. Dernière version du code : **0.50 du
-> 24 novembre 2026** (dernière publiée : 0.50). Ce qui reste à vérifier et à faire : [PISTES.md](PISTES.md). Ordre de lecture : « En bref » juste dessous, puis les notes « Nouveau en v0.x » sous la galerie (de la plus
+> Ce dossier permet à une IA (ou à un développeur) de reprendre le projet. Dernière version du code : **0.51 du
+> 23 décembre 2026** (dernière publiée : 0.50). Ce qui reste à vérifier et à faire : [PISTES.md](PISTES.md). Ordre de lecture : « En bref » juste dessous, puis les notes « Nouveau en v0.x » sous la galerie (de la plus
 > récente à la plus ancienne), puis les sections techniques 0 à 8 (base du 11/11/2026, version 0.31 ; ce qui a changé
 > depuis est dans les notes 0.32 à 0.38).
 > L'ancien README (version 0.4) est conservé dans `diagnostic/README_ancien_v0.4.md` pour l'historique.
@@ -117,6 +117,16 @@ de dessus en 2D, celle que l'appli affiche quand la 3D n'est pas disponible. Sur
 | ![Échéances d'entretien](docs/captures/onglets/09-entretien.png) | ![Consommation et coût des pleins](docs/captures/onglets/10-entretien-pleins.png) |
 | **Réglages** | **Panneau à côté de CarPlay (v0.13, alerte FAP v0.14)** |
 | ![Réglages : couleur, 5 portes, Optimiser l'autoradio, kilométrage, température extérieure, thème](docs/captures/onglets/11-reglages.png) | ![Panneau : puissance, rapport conseillé, régime, eau, turbo, batterie](docs/captures/onglets/12-panneau-performances.png) |
+
+**Nouveau en v0.51 : pause conseillée d'après le temps de conduite (23/12, pas encore essayé sur l'autoradio)**
+- `drive/Vigilance.kt` (`VigilanceTest`) : minutes roulées (> 5 km/h) pondérées par l'heure (× 3 de 2 h à 6 h, × 1,5 de
+  22 h à 2 h, × 1,25 de 13 h à 16 h ; coefficients choisis, pas mesurés) ; alerte à `UiPrefs.vigilanceMin` (120), rappel
+  toutes les 30 min (15 la nuit), remise à zéro après 15 min d'arrêt (veille de l'autoradio comprise). Durées prises sur
+  `elapsedRealtime`, car l'horloge de l'autoradio peut sauter. État gardé (préférences « vigilance », hors sauvegarde).
+- Pourquoi pas mieux : le règlement UE 2021/1341 vise des systèmes qui analysent les corrections du volant et la
+  position dans la voie. L'autoradio n'a ni caméra ni angle du volant ; piste : trame 305 sur la prise OBD ([PISTES.md](PISTES.md) §2).
+- Affichage : `VehicleWatchService.vigilanceTick`, accueil, `PerfOverlay`, voix même si les annonces sont coupées.
+- Compiler : `outils/compiler.ps1` (option `-Emulateur`). Tests : 141.
 
 **Nouveau en v0.50 : attente turbo après la mise en veille de l'autoradio (24/11, pas encore essayé sur l'autoradio)**
 - `TurboStart.tick` : plus de 30 s sans appel (`SLEEP_GAP_MS`) = autoradio endormi = moteur coupé (`stoppedAtMs` = dernier
@@ -796,7 +806,7 @@ Release GitHub `v0.xx` avec le fichier `Lanceur308.apk` (seulement avec l'accord
 - AGP 8.7.3, **Kotlin 2.0.21**, Compose BOM 2024.12.01
 - **SceneView 2.2.1** (Filament 1.52) — SceneView 2.3+ exige Kotlin 2.2.
 - minSdk 26, targetSdk 33, compileSdk 35. R8 activé (`proguard-rules.pro` garde `com.google.android.filament.**` et `io.github.sceneview.**`).
-- Version dans `app/build.gradle.kts` : **incrémenter `versionCode` à chaque livraison** (actuellement 56 / "0.50").
+- Version dans `app/build.gradle.kts` : **incrémenter `versionCode` à chaque livraison** (actuellement 57 / "0.51").
 
 ---
 

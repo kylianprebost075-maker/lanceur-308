@@ -137,6 +137,11 @@ class PerfOverlay(private val ctx: Context, private val onClose: () -> Unit) {
             turbo.stopped && turbo.waitS >= 5 -> Alert("Turbo chaud : attends ${turbo.waitS} s avant de couper", ORANGE, false)
             turbo.justCooled && turbo.stopped -> Alert("Turbo refroidi ✓ tu peux couper", GREEN, false)
             range != null && range.km < 60 -> Alert("Réserve bientôt : ≈ ${range.km} km", ORANGE, false)
+            // v0.51 : rappel gardé jusqu'à la pause.
+            fr.p308.lanceur.UiPrefs.vigilance && fr.p308.lanceur.drive.Vigilance.state.value.level > 0 ->
+                fr.p308.lanceur.drive.Vigilance.state.value.let {
+                    Alert("☕ ${fr.p308.lanceur.drive.Vigilance.duration(it.drivenMin)} : fais une pause", if (it.level > 1) RED else ORANGE, false)
+                }
             fr.p308.lanceur.drive.FapAdvice.current?.level == 2 -> Alert("FAP : 20 min de voie rapide", ORANGE, false)
             else -> null
         }

@@ -297,6 +297,7 @@ fun HomeAndMaintenanceScreen(vs: VehicleState, items: List<MaintenanceItem>, int
                         val turbo by fr.p308.lanceur.vehicle.TurboCool.state.collectAsStateWithLifecycle()
                         val regen by fr.p308.lanceur.vehicle.FapRegen.state.collectAsStateWithLifecycle()
                         val start by fr.p308.lanceur.vehicle.TurboStart.state.collectAsStateWithLifecycle()
+                        val vigil by fr.p308.lanceur.drive.Vigilance.state.collectAsStateWithLifecycle()
                         when {
                             // v0.47 : attente au démarrage (graissage du turbo).
                             start.waitS > 0 -> Text("Turbo : attends ${start.waitS} s avant de partir (graissage)",
@@ -309,6 +310,10 @@ fun HomeAndMaintenanceScreen(vs: VehicleState, items: List<MaintenanceItem>, int
                                 fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = C.Orange)
                             turbo.stopped && turbo.justCooled -> Text("Turbo refroidi ✓ tu peux couper le moteur",
                                 fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = C.Green)
+                            // v0.51 : temps de conduite depuis la dernière pause.
+                            UiPrefs.vigilance && vigil.level > 0 -> Text(
+                                "☕ ${fr.p308.lanceur.drive.Vigilance.duration(vigil.drivenMin)} sans pause : arrête-toi 15 min",
+                                fontSize = 15.sp, fontWeight = FontWeight.Bold, color = if (vigil.level > 1) C.Red else C.Orange)
                             else -> Text("Données : ${vs.source}", fontSize = 11.sp, color = C.Sub)
                         }
                     }

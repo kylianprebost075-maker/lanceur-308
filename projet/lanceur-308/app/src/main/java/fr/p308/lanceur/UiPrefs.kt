@@ -98,6 +98,15 @@ object UiPrefs {
     fun updateTurboStart(v: Boolean) { turboStart = v; prefs.edit().putBoolean("turboStart", v).apply() }
     fun updateTurboStartS(v: Int) { turboStartS = v.coerceIn(10, 90); prefs.edit().putInt("turboStartS", turboStartS).apply() }
 
+    /** v0.51 : pause conseillée (Vigilance), et durée de conduite de jour avant l'alerte, en minutes. */
+    var vigilance by mutableStateOf(true)
+        private set
+    var vigilanceMin by mutableIntStateOf(120)
+        private set
+
+    fun updateVigilance(v: Boolean) { vigilance = v; prefs.edit().putBoolean("vigilance", v).apply() }
+    fun updateVigilanceMin(v: Int) { vigilanceMin = v.coerceIn(60, 120); prefs.edit().putInt("vigilanceMin", vigilanceMin).apply() }
+
     val carColor get() = CAR_COLORS[colorIndex.coerceIn(CAR_COLORS.indices)]
 
     fun updateReadyScreen(v: Boolean) {
@@ -139,6 +148,8 @@ object UiPrefs {
         welcomed = prefs.getBoolean("welcomed", false)
         readyScreen = prefs.getBoolean("readyScreen", true)
         turboStart = prefs.getBoolean("turboStart", true)
+        vigilance = prefs.getBoolean("vigilance", true)
+        vigilanceMin = prefs.getInt("vigilanceMin", 120).coerceIn(60, 120)
         turboStartS = prefs.getInt("turboStartS", 30).coerceIn(10, 90)
         Slot.entries.forEach { s -> prefs.getString("slot_${s.name}", null)?.let { slots[s] = it } }
     }

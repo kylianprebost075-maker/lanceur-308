@@ -125,6 +125,7 @@ class VehicleWatchService : Service(), LocationListener {
                     fr.p308.lanceur.vehicle.TurboCool.tick(Engine.state.value, fr.p308.lanceur.drive.Trip.state.value.currentKmh)
                     turboStartTick()
                 }
+                vigilanceTick()
                 if (fr.p308.lanceur.vehicle.CarProfile.HAS_DPF) fr.p308.lanceur.vehicle.FapRegen.tick(Engine.state.value, fr.p308.lanceur.drive.Trip.state.value.currentKmh,
                     Vehicle.state.value.odometerKm)
                 fr.p308.lanceur.sound.BassAuto.tick(this@VehicleWatchService)
@@ -357,6 +358,37 @@ class VehicleWatchService : Service(), LocationListener {
                 turboBanner = false
                 if (s.waitS == 0 && !s.ready) turboDismissed = false
             }
+        }
+    }
+
+    /**
+     * v0.51 : pause conseillée d'après le temps de conduite et l'heure (Vigilance). Dite à voix haute même si les
+     * autres annonces sont coupées : un conducteur fatigué ne regarde plus l'écran.
+     */
+    private fun vigilanceTick() {
+        val v = fr.p308.lanceur.drive.Vigilance
+        if (v.previewAsked) {
+            v.previewAsked = false
+            vigilanceAlert(fr.p308.lanceur.drive.Vigilance.Event(1, UiPrefs.vigilanceMin, false))
+        }
+        if (Vehicle.demo) return
+        // Le temps est compté même option coupée, pour être juste dès qu'on la rallume.
+        val ev = v.tick(fr.p308.lanceur.drive.Trip.state.value.currentKmh, System.currentTimeMillis(),
+            android.os.SystemClock.elapsedRealtime(), java.time.LocalTime.now().hour, UiPrefs.vigilanceMin) ?: return
+        fr.p308.lanceur.vehicle.ObdLog.log("VIGILANCE", "niveau ${ev.level} après ${v.duration(ev.drivenMin)} de conduite" +
+            (if (ev.night) " (nuit)" else "") + if (UiPrefs.vigilance) "" else " : option coupée, rien d'affiché")
+        if (UiPrefs.vigilance) vigilanceAlert(ev)
+    }
+
+    private fun vigilanceAlert(ev: fr.p308.lanceur.drive.Vigilance.Event) {
+        val v = fr.p308.lanceur.drive.Vigilance
+        val why = if (ev.night) " de nuit" else ""
+        if (ev.level < 2) {
+            banner.show("☕  ${v.duration(ev.drivenMin)} de conduite$why : fais une pause de 15 min", 0xE6C77700.toInt(), 20_000)
+            fr.p308.lanceur.sound.Voice.say("Tu conduis depuis ${v.spoken(ev.drivenMin)}$why. Fais une pause d'un quart d'heure dès que tu peux.", force = true)
+        } else {
+            banner.show("☕  ${v.duration(ev.drivenMin)} sans pause$why : arrête-toi au prochain parking", 0xE6C62828.toInt(), 30_000)
+            fr.p308.lanceur.sound.Voice.say("Attention, ${v.spoken(ev.drivenMin)} sans pause$why. Arrête-toi au prochain parking.", force = true)
         }
     }
 

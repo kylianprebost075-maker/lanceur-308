@@ -346,6 +346,17 @@ fun SettingsDialog(onDismiss: () -> Unit) {
                             Modifier.fillMaxWidth()) { UiPrefs.updateTurboStartS(it) }
                     }
                 }
+                // v0.51 : temps de conduite et heures à risque. Pas une détection de somnolence : le texte le dit.
+                SettingRow("Pause conseillée (fatigue)",
+                    "D'après le temps de conduite, plus tôt la nuit et de 13 h à 16 h ; remis à zéro par 15 min d'arrêt. " +
+                        "Ne voit pas si tu t'endors : arrête-toi aux premiers signes") {
+                    TextButton(onClick = { fr.p308.lanceur.drive.Vigilance.previewAsked = true }) { Text("Voir") }
+                    Switch(UiPrefs.vigilance, UiPrefs::updateVigilance)
+                }
+                if (UiPrefs.vigilance) {
+                    Segmented(listOf(60 to "1 h", 90 to "1 h 30", 120 to "2 h"), UiPrefs.vigilanceMin,
+                        Modifier.fillMaxWidth()) { UiPrefs.updateVigilanceMin(it) }
+                }
                 SettingRow("Optimiser l'autoradio", "Mémoire, applis inutiles, mode CarPlay, réglages qui accélèrent Android") {
                     Button(onClick = { optim = true }) { Text("Ouvrir") }
                 }

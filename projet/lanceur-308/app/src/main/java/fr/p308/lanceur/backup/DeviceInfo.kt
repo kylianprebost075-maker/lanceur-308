@@ -122,6 +122,23 @@ object DeviceInfo {
                 .joinToString("\n"),
         ).append('\n')
 
+        // v0.51 : un accéléromètre ou une caméra ouvrirait la voie à une vraie détection de la somnolence.
+        title("CAPTEURS ET CAMÉRAS")
+        runCatching {
+            val sm = ctx.getSystemService(android.hardware.SensorManager::class.java)
+            val list = sm.getSensorList(android.hardware.Sensor.TYPE_ALL)
+            if (list.isEmpty()) append("Capteurs : aucun\n")
+            list.forEach { append("Capteur type ${it.type} : ${it.name} (${it.vendor})\n") }
+        }.onFailure { append("Capteurs : illisible\n") }
+        runCatching {
+            val cm = ctx.getSystemService(android.hardware.camera2.CameraManager::class.java)
+            if (cm.cameraIdList.isEmpty()) append("Caméras : aucune\n")
+            cm.cameraIdList.forEach { id ->
+                val c = cm.getCameraCharacteristics(id)
+                append("Caméra $id : orientation ${c.get(android.hardware.camera2.CameraCharacteristics.LENS_FACING)}\n")
+            }
+        }.onFailure { append("Caméras : illisible (${it.message})\n") }
+
         title("APPLIS INSTALLÉES (S = système, U = ajoutée ; « désactivée » si elle l'est)")
         val pm = ctx.packageManager
         runCatching {
